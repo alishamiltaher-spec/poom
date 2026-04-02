@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>حكم الإمام علي والأمثال الشعبية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c10;--s1:#111318;--s2:#181a22;--s3:#1e2030;
+  --border:#252840;--text:#eef0ff;--muted:#5a5e80;
+  --gold:#f5c842;--gold2:#d4a017;--gold3:#ffe88a;
+  --green:#22c55e;--red:#ef4444;--blue:#60a5fa;
+  --purple:#c084fc;--teal:#2dd4bf;--orange:#fb923c;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);direction:rtl;display:flex;flex-direction:column;height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(245,200,66,.05),transparent 55%);pointer-events:none;z-index:0;}
+
+/* SCREENS */
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:76px;position:relative;z-index:1;}
+.screen.active{display:block;}
+.screen::-webkit-scrollbar{width:3px;}
+.screen::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+/* TAB BAR */
+.tabbar{display:flex;background:#08090d;border-top:1px solid var(--border);flex-shrink:0;z-index:200;position:relative;}
+.tabbar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 0 7px;cursor:pointer;color:var(--muted);font-size:10px;font-weight:700;gap:2px;border-top:2px solid transparent;transition:all .2s;}
+.tab.active{color:var(--gold);border-top-color:var(--gold);}
+.tab-icon{font-size:20px;}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#08090d 0%,#13100a 50%,#0b0c10 100%);padding:20px 18px 16px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero::before{content:'💎';position:absolute;left:-20px;bottom:-15px;font-size:160px;opacity:.04;}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(245,200,66,.07),transparent 60%);}
+.hero-inner{position:relative;z-index:1;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.3);border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:8px;}
+.hero-title{font-size:24px;font-weight:900;background:linear-gradient(135deg,#ffe88a,#f5c842,#d4a017);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3;}
+.hero-sub{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6;}
+.hero-stats{display:flex;justify-content:center;gap:20px;margin-top:12px;}
+.hs{text-align:center;}
+.hs-num{font-size:20px;font-weight:900;color:var(--gold);}
+.hs-lbl{font-size:10px;color:var(--muted);}
+
+/* SEARCH */
+.search-wrap{padding:12px 16px 0;}
+.search-box{display:flex;background:var(--s1);border:1.5px solid var(--border);border-radius:12px;padding:0 14px;align-items:center;gap:8px;transition:border-color .2s;}
+.search-box:focus-within{border-color:var(--gold);}
+.search-box input{flex:1;background:none;border:none;padding:11px 0;color:var(--text);font-family:'Tajawal',sans-serif;font-size:14px;direction:rtl;outline:none;}
+.search-box input::placeholder{color:var(--muted);}
+.search-box button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:4px;}
+
+/* CATS */
+.cats-row{display:flex;gap:7px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;}
+.cats-row::-webkit-scrollbar{display:none;}
+.cat-chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--s1);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .2s;font-family:'Tajawal',sans-serif;}
+.cat-chip.active{background:rgba(245,200,66,.12);border-color:var(--gold);color:var(--gold);}
+
+/* RESULTS BAR */
+.res-bar{padding:8px 18px 4px;font-size:11px;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;}
+.res-bar span{color:var(--gold);}
+
+/* ══ HIKAM CARDS ══ */
+.cards-list{padding:0 16px 8px;}
+.wisdom-card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:10px;
+  overflow:hidden;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  animation:fadeUp .25s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.wisdom-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.4);border-color:rgba(245,200,66,.2);}
+
+.wc-top{padding:14px 16px;}
+.wc-cat-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;padding:3px 9px;border-radius:6px;margin-bottom:8px;}
+.wc-text{font-size:15px;font-weight:900;line-height:1.8;color:var(--gold3);}
+.wc-text.proverb{font-size:14px;color:#d4c88a;}
+
+/* Expand area */
+.wc-expand{display:none;padding:0 16px 14px;}
+.wisdom-card.open .wc-expand{display:block;}
+.wc-explain{font-size:13px;line-height:1.9;color:#a0aac8;background:var(--s2);border-radius:12px;padding:12px 14px;border-right:3px solid var(--gold);}
+.wc-toggle{display:flex;justify-content:space-between;align-items:center;padding:0 16px 10px;font-size:11px;color:var(--muted);font-weight:700;}
+.wc-num{font-size:11px;color:var(--muted);}
+.wc-arr{font-size:13px;transition:transform .2s;}
+.wisdom-card.open .wc-arr{transform:rotate(180deg);}
+
+/* fav button */
+.wc-fav{background:none;border:none;font-size:16px;cursor:pointer;padding:2px 6px;transition:transform .2s;}
+.wc-fav:active{transform:scale(1.3);}
+
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty .big{font-size:48px;display:block;margin-bottom:10px;}
+
+/* ══ FAVORITES ══ */
+.fav-hero{background:linear-gradient(135deg,#13100a,#1c1608);padding:18px 18px 14px;border-bottom:1px solid var(--border);text-align:center;}
+.fh-title{font-size:18px;font-weight:900;color:var(--gold);}
+.fh-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+
+/* ══ QUIZ ══ */
+.quiz-hero{background:linear-gradient(135deg,#100813,#1a0d22);padding:18px 18px 14px;text-align:center;border-bottom:1px solid var(--border);}
+.qh-icon{font-size:40px;animation:pulse 2s ease-in-out infinite;display:inline-block;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.qh-title{font-size:18px;font-weight:900;color:var(--purple);margin-top:4px;}
+.qh-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.q-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0;}
+.qs{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;}
+.qs-num{font-size:22px;font-weight:900;}
+.qs-lbl{font-size:10px;color:var(--muted);}
+.q-cat-row{display:flex;gap:6px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;}
+.q-cat-row::-webkit-scrollbar{display:none;}
+.q-cat-btn{padding:6px 13px;border-radius:99px;border:1.5px solid var(--border);background:var(--s1);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .2s;font-family:'Tajawal',sans-serif;}
+.q-cat-btn.active{background:rgba(192,132,252,.12);border-color:var(--purple);color:var(--purple);}
+.q-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);margin:12px 16px 0;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+.qc-cat{font-size:10px;font-weight:900;padding:2px 8px;border-radius:5px;margin-bottom:6px;display:inline-block;}
+.qc-num{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px;}
+.qc-q{font-size:15px;font-weight:700;line-height:1.7;margin-bottom:12px;color:var(--gold3);}
+.qc-opts{display:flex;flex-direction:column;gap:7px;}
+.qc-opt{background:var(--s2);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-align:right;color:var(--text);transition:all .2s;}
+.qc-opt:hover{border-color:var(--purple);}
+.qc-opt.correct{background:rgba(34,197,94,.12);border-color:var(--green);color:#86efac;}
+.qc-opt.wrong{background:rgba(239,68,68,.1);border-color:var(--red);color:#fca5a5;}
+.qc-opt.dis{cursor:default;pointer-events:none;}
+.qc-result{display:none;margin-top:10px;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:700;line-height:1.8;}
+.qc-result.ok{background:rgba(34,197,94,.1);color:#86efac;border:1px solid rgba(34,197,94,.2);}
+.qc-result.no{background:rgba(239,68,68,.08);color:#fca5a5;border:1px solid rgba(239,68,68,.2);}
+.next-q{display:block;width:calc(100% - 32px);margin:10px 16px 0;background:linear-gradient(135deg,#6d28d9,var(--purple));color:#fff;border:none;border-radius:12px;padding:14px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(192,132,252,.3);}
+
+/* toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--s1);border:1px solid var(--gold);color:var(--gold);padding:9px 20px;border-radius:99px;font-size:13px;font-weight:700;transition:transform .3s;z-index:999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- MAIN SCREEN -->
+<div class="screen active" id="scMain">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">💎 الإمام علي & الأمثال الشعبية</div>
+      <div class="hero-title">كنز الحِكَم والأمثال</div>
+      <div class="hero-sub">حكم نهج البلاغة وأمثال عراقية أصيلة بشرح بالعراقي</div>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-num" id="stTotal">0</div><div class="hs-lbl">حكمة ومثل</div></div>
+        <div class="hs"><div class="hs-num" id="stFavs">0</div><div class="hs-lbl">⭐ محفوظ</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <span style="color:var(--gold)">🔍</span>
+      <input type="text" id="searchIn" placeholder="دور على حكمة أو مثل..." oninput="renderMain()">
+      <button onclick="document.getElementById('searchIn').value='';renderMain()">✕</button>
+    </div>
+  </div>
+  <div class="cats-row" id="catsRow"></div>
+  <div class="res-bar"><span id="resCount">0</span> نتيجة <span style="color:var(--muted)">اضغط للشرح ⭐ للحفظ</span></div>
+  <div class="cards-list" id="cardsList"></div>
+</div>
+
+<!-- FAVORITES -->
+<div class="screen" id="scFavs">
+  <div class="fav-hero">
+    <div class="fh-title">⭐ المحفوظات</div>
+    <div class="fh-sub" id="favsCount">لا حكم محفوظة بعد</div>
+  </div>
+  <div class="cards-list" id="favsList" style="padding-top:12px"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="scQuiz">
+  <div class="quiz-hero">
+    <span class="qh-icon">🧠</span>
+    <div class="qh-title">اختبر معلوماتك</div>
+    <div class="qh-sub">خمّن الشرح الصح لكل حكمة أو مثل</div>
+  </div>
+  <div class="q-stats">
+    <div class="qs"><div class="qs-num" style="color:var(--gold)" id="qCurr">1</div><div class="qs-lbl">السؤال</div></div>
+    <div class="qs"><div class="qs-num" style="color:var(--green)" id="qScore">0</div><div class="qs-lbl">✅ صح</div></div>
+    <div class="qs"><div class="qs-num" style="color:var(--red)" id="qWrong">0</div><div class="qs-lbl">❌ غلط</div></div>
+  </div>
+  <div class="q-cat-row" id="qCatRow"></div>
+  <div id="quizContent"></div>
+  <button class="next-q" id="nextQBtn" onclick="nextQ()" style="display:none">التالي ←</button>
+</div>
+
+<!-- TABS -->
+<div class="tabbar">
+  <div class="tab active" id="tabMain" onclick="switchTab('Main')"><span class="tab-icon">💎</span><span>الحِكَم</span></div>
+  <div class="tab" id="tabFavs" onclick="switchTab('Favs')"><span class="tab-icon">⭐</span><span>محفوظاتي</span></div>
+  <div class="tab" id="tabQuiz" onclick="switchTab('Quiz')"><span class="tab-icon">🧠</span><span>اختبار</span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════
+const WISDOM = [
+
+// ══ في الصداقة والناس ══
+{id:1, cat:'الصداقة والناس', type:'imam', icon:'👥',
+ text:'"خالطوا الناس مخالطة إن متم معها بكوا عليكم، وإن عشتم حنّوا إليكم"',
+ explain:'عيش ويه الناس بطيبة لدرجة إذا غبت يشتاقولك، وإذا مت تنزل دمعتهم عليك من حلاة روحك.'},
+{id:2, cat:'الصداقة والناس', type:'imam', icon:'🤝',
+ text:'"أعجز الناس من عجز عن اكتساب الإخوان"',
+ explain:'أضعف واحد هو اللي ما يعرف يسوي صداقات طيبة، والأضعف منه اللي يضيع أصدقاءه القدام.'},
+{id:3, cat:'الصداقة والناس', type:'imam', icon:'🕊️',
+ text:'"إذا قدرت على عدوك، فاجعل العفو عنه شكراً للقدرة عليه"',
+ explain:'من تسيطر على اللي آذاك، اعفي عنه؛ هاي أحسن طريقة تشكر بيها الله لأنه انطاك القوة.'},
+{id:4, cat:'الصداقة والناس', type:'imam', icon:'🤐',
+ text:'"من كثر كلامه كثر خطؤه"',
+ explain:'اللي يحجي هواية يغلط هواية، فالسكوت هيبة وسلامة.'},
+{id:5, cat:'الصداقة والناس', type:'imam', icon:'😊',
+ text:'"بشرك في وجهك، وحزنك في قلبك"',
+ explain:'خلّي وجهك دوم مبتسم للناس، وضم وجعك بداخل گلبك حتى لا تكسر خاطر أحد.'},
+
+// ══ في العلم والعقل ══
+{id:6, cat:'العلم والعقل', type:'imam', icon:'📚',
+ text:'"كل وعاء يضيق بما جعل فيه إلا وعاء العلم، فإنه يتسع"',
+ explain:'أي شي تترسه يمتلي، إلا العقل؛ كلما تتعلم أكثر، يصير عندك مجال لتعلم أكثر وأكثر.'},
+{id:7, cat:'العلم والعقل', type:'imam', icon:'🛡️',
+ text:'"العلم خير من المال، العلم يحرسك وأنت تحرس المال"',
+ explain:'العلم هو اللي يحميك وينور دربك، بينما الفلوس إنت تظل خايف عليها وتعبان بحراستها.'},
+{id:8, cat:'العلم والعقل', type:'imam', icon:'💡',
+ text:'"قيمة كل امرئ ما يحسنه"',
+ explain:'قيمتك الحقيقية مو بفلوسك ولا بشكلك، بل بالشي اللي تتقنه وتعرف تسويه بيدك وعقلك.'},
+{id:9, cat:'العلم والعقل', type:'imam', icon:'🧠',
+ text:'"لا غنى كالعقل، ولا فقر كالجهل"',
+ explain:'العقل هو أكبر ثروة، والجهل هو أكبر فقر يواجه الإنسان.'},
+{id:10, cat:'العلم والعقل', type:'imam', icon:'🗣️',
+ text:'"لسان العاقل وراء قلبه، وقلب الأحمق وراء لسانه"',
+ explain:'العاقل يفكر بگلبه وعقله قبل لا يحجي، أما الغشيم فيحجي الكلمة وبعدين يندم عليها.'},
+
+// ══ في الدنيا والصبر ══
+{id:11, cat:'الدنيا والصبر', type:'imam', icon:'🌟',
+ text:'"الصبر من الإيمان كالرأس من الجسد"',
+ explain:'الإيمان بلا صبر مثل جسم بلا راس، ما يگدر يعيش ولا يستمر.'},
+{id:12, cat:'الدنيا والصبر', type:'imam', icon:'🌉',
+ text:'"الدنيا دار ممر لا دار مقر"',
+ explain:'إحنا هنا خطار (مسافرين)، الدنيا جسر نعبر بيه للأخرة، فلا تتمسك بيها حيل.'},
+{id:13, cat:'الدنيا والصبر', type:'imam', icon:'🍃',
+ text:'"ما فاتك منها فلا تتبعه نفسك"',
+ explain:'الشي اللي يروح منك وما تحصل عليه، لا تظل تركض وراه بحسرة؛ الرزق مقسوم.'},
+{id:14, cat:'الدنيا والصبر', type:'imam', icon:'☁️',
+ text:'"الفرصة تمر مر السحاب"',
+ explain:'الفرصة تجي وتروح بسرعة، فإذا جتك فرصة زينة استغلها ولا تضيعها.'},
+{id:15, cat:'الدنيا والصبر', type:'imam', icon:'💔',
+ text:'"أشد الغصص فوت الفرص"',
+ explain:'أصعب غصة بالگلب هي الندم على فرصة جانت بيدك وضيعتها.'},
+
+// ══ في العدل والعمل ══
+{id:16, cat:'العدل والعمل', type:'imam', icon:'⚖️',
+ text:'"يوم المظلوم على الظالم أشد من يوم الظالم على المظلوم"',
+ explain:'الظالم يظلم بالدنيا، بس يوم الحساب راح يكون عسير عليه وماراح يخلص من حوبة المظلوم.'},
+{id:17, cat:'العدل والعمل', type:'imam', icon:'🙏',
+ text:'"من أصلح ما بينه وبين الله، أصلح الله ما بينه وبين الناس"',
+ explain:'رتب علاقتك وي ربك، وهو سبحانه راح يحبب بيك خلقه ويرتب أمورك ويه الناس.'},
+{id:18, cat:'العدل والعمل', type:'imam', icon:'✨',
+ text:'"بركة العمر في حسن العمل"',
+ explain:'العمر مو بعدد السنين، بل بالأعمال الزينة اللي تسويها وتفيد بيها غيرك.'},
+{id:19, cat:'العدل والعمل', type:'imam', icon:'🛤️',
+ text:'"لا تستوحشوا في طريق الهدى لقلة أهله"',
+ explain:'إذا كنت تمشي بدرب الحق، لا تخاف حتى لو جنت وحدك والناس قليلة وياك.'},
+{id:20, cat:'العدل والعمل', type:'imam', icon:'👑',
+ text:'"المنية ولا الدنية، والتقلل ولا التوسل"',
+ explain:'الموت أهون من الذلة، وإنك تعيش على خبزة يابسة بكرامتك أحسن ما تمد إيدك وتتوسل بالناس.'},
+{id:21, cat:'العدل والعمل', type:'imam', icon:'🪞',
+ text:'"أكبر العيب أن تعيب ما فيك مثله"',
+ explain:'عيب على الواحد يحجي على عيوب الناس وهو متروس نفس العيوب.'},
+
+// ══ في الرزق والقناعة ══
+{id:22, cat:'الرزق والقناعة', type:'imam', icon:'💰',
+ text:'"القناعة مال لا ينفد"',
+ explain:'القناعة مو بس فضيلة، هي بنك ما يخلص؛ اللي يقتنع بما عنده يعيش ملك.'},
+{id:23, cat:'الرزق والقناعة', type:'imam', icon:'🌿',
+ text:'"الرزق رزقان: رزق تطلبه، ورزق يطلبك"',
+ explain:'رزق إنت تسعى وراه وتتعب، ورزق هو يجيك بموعده لأن الله كاتبه إلك، فلا تشيل هم زايد.'},
+{id:24, cat:'الرزق والقناعة', type:'imam', icon:'🤲',
+ text:'"أغنى الغنى القناعة"',
+ explain:'أغنى واحد مو اللي عنده مليارات، بل اللي مالي عينه ومقتنع باللي قسمه الله إله.'},
+{id:25, cat:'الرزق والقناعة', type:'imam', icon:'🌸',
+ text:'"من كرمت عليه نفسه هانت عليه شهواته"',
+ explain:'اللي يحترم نفسه ويقدر قدرها، ما يخلي نزواته وشهواته تقوده مثل المطي.'},
+{id:26, cat:'الرزق والقناعة', type:'imam', icon:'🔗',
+ text:'"استغنِ عمن شئت تكن نظيره، واحتج إلى من شئت تكن أسيره"',
+ explain:'من تستغني عن واحد صرت بمستواه، بس من تحتاج لواحد وتطلب منه صرت محبوس بفضله.'},
+
+// ══ في الحكمة العامة ══
+{id:27, cat:'الحكمة العامة', type:'imam', icon:'🔇',
+ text:'"إذا تم العقل نقص الكلام"',
+ explain:'كلما الواحد يكبر عقله ويفهم الدنيا، يقل كلامه ويصير يحجي بس بالوقت والمكان المناسب.'},
+{id:28, cat:'الحكمة العامة', type:'imam', icon:'💭',
+ text:'"لا تظنن بكلمة خرجت من أحد سوءاً وأنت تجد لها في الخير محملاً"',
+ explain:'خلّي نيتك صافية؛ إذا سمعت كلمة تحتمل معنيين، فسرها بالخير ولا تروح للشر.'},
+{id:29, cat:'الحكمة العامة', type:'imam', icon:'💫',
+ text:'"ظن العاقل أصح من يقين الجاهل"',
+ explain:'العاقل حتى لو "يشك" بشي غالباً يطلع صح، بينما الجاهل يحلف وهو ما يدري وين الله حاطه.'},
+{id:30, cat:'الحكمة العامة', type:'imam', icon:'🏠',
+ text:'"فقد الأحبة غربة"',
+ explain:'الغربة مو بس سفر، الغربة الحقيقية هي من تفقد الناس اللي تحبهم وتظل وحدك بدونهم.'},
+{id:31, cat:'الحكمة العامة', type:'imam', icon:'🎭',
+ text:'"الناس أعداء ما جهلوا"',
+ explain:'الناس دائماً تحارب وتكره الأشياء اللي ما تفهمها، "اللي ما يعرفك ما يثمنك".'},
+{id:32, cat:'الحكمة العامة', type:'imam', icon:'⚔️',
+ text:'"العدل يضع الأمور مواضعها، والجود يخرجها عن جهتها"',
+ explain:'العدل أحسن من الكرم، لأن العدل ينطي كل ذي حق حقه، والكرم فضل منك.'},
+{id:33, cat:'الحكمة العامة', type:'imam', icon:'😌',
+ text:'"الحلم غطاء ساتر، والعقل حسام قاطع"',
+ explain:'طول بالك يستر عيوبك، وعقلك مثل السيف يگص المشاكل گص.'},
+{id:34, cat:'الحكمة العامة', type:'imam', icon:'🐅',
+ text:'"اللسان سبع، إن خُلّي عنه عقر"',
+ explain:'لسانك مثل الحيوان المفترس، إذا ما سيطرت عليه راح يعضك ويأذيك.'},
+{id:35, cat:'الحكمة العامة', type:'imam', icon:'🎤',
+ text:'"المرء مخبوء تحت لسانه"',
+ explain:'الواحد يظل هيبة وشخصية لحد ما يحجي، لو يطلع ذهب لو يطلع كلام فارغ.'},
+
+// ══ أمثال شعبية — الصداقة ══
+{id:36, cat:'أمثال — الصداقة', type:'proverb', icon:'👬',
+ text:'"لا يكون الصديق صديقاً حتى يحفظ أخاه في ثلاث: في نكبته، وغيبته، ووفاته"',
+ explain:'الصاحب الزين يبين بـ3 أوقات: من تگع بمصيبة، ومن يحجون عليك بظهرك، وبعد ما تموت.'},
+{id:37, cat:'أمثال — الصداقة', type:'proverb', icon:'🚫',
+ text:'"صديقك من نهاك، وعدوك من أغراك"',
+ explain:'اللي يحبك صدك هو اللي يمنعك من الغلط، مو اللي يصفكلك ويغريك حتى تتمادى.'},
+{id:38, cat:'أمثال — الصداقة', type:'proverb', icon:'🍯',
+ text:'"لو صار صاحبك عسل، لا تأكله كله"',
+ explain:'إذا واحد انطاك مجال وحبك، لا تستغل طيبته وتخلصها عليه.'},
+{id:39, cat:'أمثال — الصداقة', type:'proverb', icon:'🧩',
+ text:'"عدو عاقل، خير من صديق جاهل"',
+ explain:'العدو الفاهم تعرف شلون تتعامل وياه، بس الصاحب الغشيم يورطك ويمشي.'},
+{id:40, cat:'أمثال — الصداقة', type:'proverb', icon:'❤️',
+ text:'"المودة قرابة مستفادة"',
+ explain:'المحبة الصافية بين الناس أحياناً تصير أقوى من صلة الدم، "رب أخٍ لم تلده أمك".'},
+{id:41, cat:'أمثال — الصداقة', type:'proverb', icon:'🏔️',
+ text:'"بالمحنة تعرف ربعك"',
+ explain:'الصديق الحقيقي يبين وقت الشدة مو وقت الضحك.'},
+{id:42, cat:'أمثال — الصداقة', type:'proverb', icon:'💞',
+ text:'"بين الأحباب تسقط الآداب"',
+ explain:'من تمون على واحد حيل، تروح الرسميات بيناتكم.'},
+{id:43, cat:'أمثال — الصداقة', type:'proverb', icon:'⚡',
+ text:'"اتعب على رفيجك، ولا تتعب على عدوك"',
+ explain:'استثمر طاقتك بالناس اللي تحبك مو باللي يكرهوك.'},
+
+// ══ أمثال — الحكمة ══
+{id:44, cat:'أمثال — الحكمة', type:'proverb', icon:'⏰',
+ text:'"الوكت كشاف"',
+ explain:'بمرور الزمن تظهر حقيقة كل الناس والمواقف.'},
+{id:45, cat:'أمثال — الحكمة', type:'proverb', icon:'📅',
+ text:'"يوم إلك، وعشرة عليك"',
+ explain:'الدنيا مو دوم تضحكلك، استعد للأيام الصعبة.'},
+{id:46, cat:'أمثال — الحكمة', type:'proverb', icon:'☀️',
+ text:'"الشمس ما تتغطى بمنخل"',
+ explain:'الحقيقة واضحة وما يگدر أحد يضمها مهما حاول.'},
+{id:47, cat:'أمثال — الحكمة', type:'proverb', icon:'🔆',
+ text:'"الصباح رباح"',
+ explain:'خلّي السالفة للصبح، العقل يكون أصفى والحلول أوضح.'},
+{id:48, cat:'أمثال — الحكمة', type:'proverb', icon:'🌙',
+ text:'"كل ليل وراه فجر"',
+ explain:'الصبر مفتاح الفرج، والظلمة لازم تنتهي.'},
+{id:49, cat:'أمثال — الحكمة', type:'proverb', icon:'🎯',
+ text:'"الذيب ما يهرول عبث"',
+ explain:'الواحد الماكر ما يتحرك إلا إذا اكو مصلحة أو "صيدة" بالدرب.'},
+{id:50, cat:'أمثال — الحكمة', type:'proverb', icon:'🦅',
+ text:'"الما يجر عدل، ينجر سحل"',
+ explain:'اللي ما يمشي بالعدل والحق، الزمن راح يجرجره غصباً عليه.'},
+{id:51, cat:'أمثال — الحكمة', type:'proverb', icon:'🔍',
+ text:'"ما يصح إلا الصحيح"',
+ explain:'مهما لفت ودارت الدنيا، بالنهاية بس الحق هو اللي يثبت.'},
+{id:52, cat:'أمثال — الحكمة', type:'proverb', icon:'💬',
+ text:'"حجي الليل يمحوه النهار"',
+ explain:'الوعود اللي تنكال بالليل وبالگعدات، غالباً تتنسى الصبح.'},
+
+// ══ أمثال — الحذر والتعامل ══
+{id:53, cat:'أمثال — الحذر', type:'proverb', icon:'🐍',
+ text:'"الحية من تبيض، تبيض سم"',
+ explain:'ابن الردي يطلع ردي مثله، لا تتأمل منه خير.'},
+{id:54, cat:'أمثال — الحذر', type:'proverb', icon:'🪞',
+ text:'"بوجهم مراية، وبظهرهم سلاية"',
+ explain:'يمدحك گدامك، ويطعنك بظهرك (أبو وجهين).'},
+{id:55, cat:'أمثال — الحذر', type:'proverb', icon:'🎯',
+ text:'"اليركض ورى جلبين، يضيعهم"',
+ explain:'ركز بشغلة وحدة، لا تتشتت وتخسر كلشي.'},
+{id:56, cat:'أمثال — الحذر', type:'proverb', icon:'👁️',
+ text:'"الما تخلص وياه، لا تبدي وياه"',
+ explain:'الشغلة اللي تعرف ما تكملها، لا تبلش بيها من الأساس.'},
+{id:57, cat:'أمثال — الحذر', type:'proverb', icon:'🌊',
+ text:'"لا يغرك شراعك، الريح غدارة"',
+ explain:'لا تنغر بقوتك هسة، الظروف ممكن تگلب عليك.'},
+{id:58, cat:'أمثال — الحذر', type:'proverb', icon:'😶',
+ text:'"الساكت عن حقه، شيطان أخرس"',
+ explain:'لا تخلي حقك يضيع وأنت كاعد تتفرج.'},
+{id:59, cat:'أمثال — الحذر', type:'proverb', icon:'🎭',
+ text:'"الما يكعد وياك، لا تكعد وياه"',
+ explain:'اللي ما يقدر جيتك ويحترمك، لا تعب نفسك وتروحله.'},
+
+// ══ أمثال — النفس والكرامة ══
+{id:60, cat:'أمثال — الكرامة', type:'proverb', icon:'🦁',
+ text:'"نام على الضيم، ولا تنام على المنة"',
+ explain:'تحمل الجوع والتعب، ولا تحمل جميل واحد يذلك بفضله.'},
+{id:61, cat:'أمثال — الكرامة', type:'proverb', icon:'🫖',
+ text:'"خبيزة وشاي، وعزة نفس فوكاي"',
+ explain:'الرضا بالقليل مع الكرامة — الخبز اليابس مع العزة أحلى من المال مع الذلة.'},
+{id:62, cat:'أمثال — الكرامة', type:'proverb', icon:'🦁',
+ text:'"السبع سبع لو بمحنه، واللبوة لبوة لو تومنه"',
+ explain:'المعدن الأصيل ما يتغير بمرور الوكت، الأصيل يظل أصيل مهما الظروف.'},
+{id:63, cat:'أمثال — الكرامة', type:'proverb', icon:'👁️',
+ text:'"صيت الغنى ولا صيت الفقر"',
+ explain:'أحسن ما الناس تكول عليك فقير، خلي يظنون إنت غني حتى لو جيوبك فارغة.'},
+{id:64, cat:'أمثال — الكرامة', type:'proverb', icon:'🍴',
+ text:'"أكل ما يعجبك، والبس ما يعجب الناس"',
+ explain:'الأكل لذتك وحدك، بس المظهر لازم يحترم الذوق العام.'},
+{id:65, cat:'أمثال — الكرامة', type:'proverb', icon:'🏛️',
+ text:'"المنية ولا الدنية"',
+ explain:'الموت أهون من الذل والمهانة. هذا أصل الكرامة الحقيقية.'},
+
+// ══ أمثال — منوعة ══
+{id:66, cat:'أمثال منوعة', type:'proverb', icon:'🎪',
+ text:'"صام صام، وفطر على بصلة"',
+ explain:'تعب وصبر وبالأخير حصل على شي تافه أو مو زين.'},
+{id:67, cat:'أمثال منوعة', type:'proverb', icon:'🌹',
+ text:'"ذبلت الوردة"',
+ explain:'تگال للجمال أو القوة اللي راحت بمرور الوكت.'},
+{id:68, cat:'أمثال منوعة', type:'proverb', icon:'🪨',
+ text:'"الحجر بمكانه ثكيل"',
+ explain:'الشخص يحترموه أكثر ببيته وبين أهله وناسه.'},
+{id:69, cat:'أمثال منوعة', type:'proverb', icon:'❓',
+ text:'"الما يسأل، يضيع"',
+ explain:'ضرورة السؤال والمشورة حتى الواحد لا يتيه دربه.'},
+{id:70, cat:'أمثال منوعة', type:'proverb', icon:'💧',
+ text:'"من أومأ إلى متفاوت خذلته الحيل"',
+ explain:'اللي يركض ورا عشر عصافير بالشجرة يطيرهم كلهم ويطلع خسران — ركز بهدف واحد.'},
+{id:71, cat:'أمثال منوعة', type:'proverb', icon:'🌊',
+ text:'"يدور بالماي العكر"',
+ explain:'اللي يستغل المشاكل والظروف الصعبة حتى يحقق مصلحته.'},
+{id:72, cat:'أمثال منوعة', type:'proverb', icon:'🎭',
+ text:'"مثل سمج السلّور، ياكل وينكر"',
+ explain:'الشخص اللي ياكل خيرك وبعدين ينكر فضلك.'},
+{id:73, cat:'أمثال منوعة', type:'proverb', icon:'🌿',
+ text:'"التوفيق خير قائد، وحسن الخلق خير قرين"',
+ explain:'إذا الله وفقك هذا أحسن قائد إلك، وإذا أخلاقك زينة هاي أحسن صاحبة إلك بالدنيا.'},
+{id:74, cat:'أمثال منوعة', type:'proverb', icon:'🏆',
+ text:'"كفى بالقنوع ملكاً، وبحسن الخلق نعيماً"',
+ explain:'اللي يقتنع هو الملك، واللي أخلاقه حلوة هو اللي عايش بنعيم حقيقي.'},
+{id:75, cat:'أمثال منوعة', type:'proverb', icon:'🌺',
+ text:'"كل ليل وراه فجر، وكل صعدة وراها نزلة"',
+ explain:'الحياة دورة — التكبر والارتفاع الزايد نهايته السقوط، لكن الليل الطويل لازم تنتهي ظلمته.'},
+
+];
+
+// ══ QUIZ QUESTIONS ══
+const QUESTIONS = [
+  {cat:'حكم الإمام', cc:'rgba(245,200,66,.12)', tc:'#f5c842',
+   q:'ما معنى "العلم يحرسك وأنت تحرس المال"؟',
+   opts:['العلم والمال متساويان','العلم يحميك بنفسه بينما الفلوس تحتاج حراسة منك','المال أهم من العلم','لا فرق بينهما'],
+   c:1, exp:'العلم هو اللي يحميك وينور دربك، بينما الفلوس إنت تظل خايف عليها وتعبان بحراستها.'},
+  {cat:'حكم الإمام', cc:'rgba(245,200,66,.12)', tc:'#f5c842',
+   q:'من هو "أعجز الناس" حسب الإمام علي؟',
+   opts:['الفقير','الضعيف جسمياً','العاجز عن اكتساب الإخوان','البخيل'],
+   c:2, exp:'أضعف واحد هو اللي ما يعرف يسوي صداقات طيبة، والأضعف منه اللي يضيع أصدقاءه القدام.'},
+  {cat:'حكم الإمام', cc:'rgba(245,200,66,.12)', tc:'#f5c842',
+   q:'ما تفسير "لسان العاقل وراء قلبه، وقلب الأحمق وراء لسانه"؟',
+   opts:['العاقل يتكلم أكثر','العاقل يفكر قبل الكلام، والأحمق يتكلم قبل التفكير','الأحمق يصمت دائماً','لا فرق بين العاقل والأحمق'],
+   c:1, exp:'العاقل يفكر بگلبه وعقله قبل لا يحجي، أما الغشيم فيحجي الكلمة وبعدين يندم عليها.'},
+  {cat:'حكم الإمام', cc:'rgba(245,200,66,.12)', tc:'#f5c842',
+   q:'ما معنى "الدنيا دار ممر لا دار مقر"؟',
+   opts:['الدنيا هي الهدف الأساسي','الدنيا جسر للآخرة فلا تتمسك بها','يجب الاستمتاع بالدنيا فقط','الدنيا والآخرة متساويان'],
+   c:1, exp:'إحنا هنا خطار (مسافرين)، الدنيا جسر نعبر بيه للأخرة، فلا تتمسك بيها حيل.'},
+  {cat:'حكم الإمام', cc:'rgba(245,200,66,.12)', tc:'#f5c842',
+   q:'ما حكمة "القناعة مال لا ينفد"؟',
+   opts:['يجب جمع المال دائماً','القناعة بما عندك تعيشك ملكاً لا يفتقر','الفقر أفضل من الغنى','المال ينفد لكن القناعة تبقى'],
+   c:1, exp:'القناعة هي بنك ما يخلص؛ اللي يقتنع بما عنده يعيش ملك.'},
+  {cat:'حكم الإمام', cc:'rgba(245,200,66,.12)', tc:'#f5c842',
+   q:'من يصف الإمام علي بأنه "أصح يقيناً"؟',
+   opts:['الجاهل','المؤمن','العاقل','الصابر'],
+   c:2, exp:'ظن العاقل أصح من يقين الجاهل — العاقل حتى لو شك غالباً يطلع صح.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'متى يبين الصديق الحقيقي حسب المثل؟',
+   opts:['وقت الفرح','وقت المصيبة والشدة','وقت الأعراس','في كل الأوقات بالتساوي'],
+   c:1, exp:'"بالمحنة تعرف ربعك" — الصديق الحقيقي يبين وقت الشدة مو وقت الضحك.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'ما معنى مثل "الوكت كشاف"؟',
+   opts:['الوقت يمضي بسرعة','بمرور الزمن تظهر حقيقة كل الناس والمواقف','يجب استغلال الوقت','الوقت ثمين'],
+   c:1, exp:'بمرور الزمن تظهر حقيقة كل الناس والمواقف — لا يخفى شيء على المدى البعيد.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'ما الذي يعنيه "الحية من تبيض، تبيض سم"؟',
+   opts:['الحيوانات خطيرة','ابن الردي يطلع ردي مثله لا تتوقع منه خير','السم دواء أحياناً','يجب الحذر من الحيوانات'],
+   c:1, exp:'ابن الردي يطلع ردي مثله، لا تتأمل منه خير — الطبع يغلب التطبع.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'ماذا يعني "بوجهم مراية، وبظهرهم سلاية"؟',
+   opts:['أشخاص صادقون','ناس يمدحونك أمامك ويطعنونك من الخلف','ناس محترمون','أصدقاء وفيون'],
+   c:1, exp:'يمدحك گدامك ويطعنك بظهرك — هذا هو "أبو وجهين" المنافق.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'ما حكمة "لو صار صاحبك عسل، لا تأكله كله"؟',
+   opts:['العسل ضار للصحة','لا تستغل طيبة صاحبك وكرمه حتى لا تخلصه','الصداقة مؤقتة','يجب الاقتصاد بكل شيء'],
+   c:1, exp:'إذا واحد انطاك مجال وحبك، لا تستغل طيبته وتخلصها عليه.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'ما الذي يعنيه "نام على الضيم، ولا تنام على المنة"؟',
+   opts:['النوم مهم جداً','تحمل الجوع والتعب لكن لا تقبل جميل يذلك','المنة شيء جيد','يجب المطالبة بالحقوق دائماً'],
+   c:1, exp:'تحمل الجوع والتعب، ولا تحمل جميل واحد يذلك بفضله — العزة أغلى من الراحة.'},
+  {cat:'الأمثال الشعبية', cc:'rgba(45,212,191,.12)', tc:'#2dd4bf',
+   q:'ما معنى "الصباح رباح"؟',
+   opts:['الفجر وقت للعبادة فقط','خلّي السالفة للصبح، العقل يكون أصفى والحلول أوضح','الصباح وقت للعمل','الليل أفضل للتفكير'],
+   c:1, exp:'خلّي السالفة للصبح، العقل يكون أصفى والحلول أوضح — لا تتخذ قرارات بالليل.'},
+  {cat:'الحكمة العامة', cc:'rgba(192,132,252,.12)', tc:'#c084fc',
+   q:'ما الفرق بين العدل والجود حسب الإمام علي؟',
+   opts:['العدل والجود متساويان','الجود أفضل من العدل','العدل يعطي كل ذي حق حقه، والجود فضل منك خارج عن القانون','العدل للأغنياء والجود للفقراء'],
+   c:2, exp:'العدل يضع الأمور مواضعها وينطي كل ذي حق حقه، والكرم فضل منك يخرجها عن جهتها.'},
+  {cat:'الحكمة العامة', cc:'rgba(192,132,252,.12)', tc:'#c084fc',
+   q:'ما حكمة "من أسرع إلى الناس بما يكرهون، قالوا فيه ما لا يعلمون"؟',
+   opts:['الناس سريعو الحكم','اللي يواجه الناس بكلام يؤذيهم راح يتعرض لكلام سيء لا أساس له','يجب الصراحة دائماً','الناس لا يعرفون الحقيقة'],
+   c:1, exp:'اللي يواجه الناس بكلام يغثهم، راح يطلعون عليه حچي ما صاير عنه.'},
+];
+
+// ══ STATE ══
+const CATS = ['الكل', ...new Set(WISDOM.map(w=>w.cat))];
+let activeCat = 'الكل';
+let openId = null;
+let favs = [];
+let qIdx = 0, qScore = 0, qWrong = 0, qAnswered = false, qCat = 'الكل';
+
+// Storage
+async function loadData(){
+  try{const r=localStorage.getItem('wisdom-app');if(r){const d=JSON.parse(r);favs=d.favs||[];}}catch(_){}
+  try{if(window.storage){const r=await window.storage.get('wisdom-app');if(r&&r.value){const d=JSON.parse(r.value);favs=d.favs||[];}}}catch(e){}
+  renderAll();
+}
+async function saveData(){
+  const d=JSON.stringify({favs});
+  try{localStorage.setItem('wisdom-app',d);}catch(_){}
+  try{if(window.storage)await window.storage.set('wisdom-app',d);}catch(e){}
+}
+function isFav(id){return favs.includes(id);}
+function toggleFav(id,e){
+  e.stopPropagation();
+  if(isFav(id))favs=favs.filter(f=>f!==id);
+  else favs.push(id);
+  saveData();
+  document.getElementById('stFavs').textContent=favs.length;
+  const btn=document.getElementById('fav-'+id);
+  if(btn)btn.textContent=isFav(id)?'⭐':'☆';
+  showToast(isFav(id)?'⭐ تم الحفظ!':'تم الحذف من المحفوظات');
+  if(document.getElementById('scFavs').classList.contains('active'))renderFavs();
+}
+
+// ══ TABS ══
+function switchTab(n){
+  ['Main','Favs','Quiz'].forEach(x=>{document.getElementById('sc'+x).classList.remove('active');document.getElementById('tab'+x).classList.remove('active');});
+  document.getElementById('sc'+n).classList.add('active');
+  document.getElementById('tab'+n).classList.add('active');
+  if(n==='Favs')renderFavs();
+  if(n==='Quiz'){renderQCats();showQ();}
+}
+
+// ══ RENDER CATS ══
+function renderCats(){
+  document.getElementById('catsRow').innerHTML=CATS.map(c=>`
+    <button class="cat-chip ${c===activeCat?'active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+}
+function setCat(c){activeCat=c;document.getElementById('searchIn').value='';openId=null;renderCats();renderMain();}
+
+// ══ RENDER MAIN ══
+function renderAll(){
+  document.getElementById('stTotal').textContent=WISDOM.length;
+  document.getElementById('stFavs').textContent=favs.length;
+  renderCats();
+  renderMain();
+}
+
+function renderMain(){
+  const q=document.getElementById('searchIn').value.toLowerCase().trim();
+  let items=WISDOM;
+  if(activeCat!=='الكل')items=items.filter(w=>w.cat===activeCat);
+  if(q)items=items.filter(w=>(w.text+w.explain+w.cat).toLowerCase().includes(q));
+  document.getElementById('resCount').textContent=items.length;
+  const list=document.getElementById('cardsList');
+  if(!items.length){list.innerHTML=`<div class="empty"><span class="big">🔍</span><p>لا نتائج لـ "${q}"</p></div>`;return;}
+
+  const catColors={
+    'الصداقة والناس':'rgba(96,165,250,.12)','العلم والعقل':'rgba(45,212,191,.12)',
+    'الدنيا والصبر':'rgba(192,132,252,.12)','العدل والعمل':'rgba(34,197,94,.12)',
+    'الرزق والقناعة':'rgba(245,200,66,.12)','الحكمة العامة':'rgba(251,146,60,.12)',
+    'أمثال — الصداقة':'rgba(96,165,250,.12)','أمثال — الحكمة':'rgba(45,212,191,.12)',
+    'أمثال — الحذر':'rgba(239,68,68,.12)','أمثال — الكرامة':'rgba(245,200,66,.12)','أمثال منوعة':'rgba(192,132,252,.12)',
+  };
+  const catTextColors={
+    'الصداقة والناس':'#93c5fd','العلم والعقل':'#2dd4bf','الدنيا والصبر':'#d8b4fe',
+    'العدل والعمل':'#86efac','الرزق والقناعة':'#f5c842','الحكمة العامة':'#fdba74',
+    'أمثال — الصداقة':'#93c5fd','أمثال — الحكمة':'#2dd4bf','أمثال — الحذر':'#fca5a5',
+    'أمثال — الكرامة':'#f5c842','أمثال منوعة':'#d8b4fe',
+  };
+
+  list.innerHTML=items.map((w,i)=>{
+    const bg=catColors[w.cat]||'rgba(245,200,66,.08)';
+    const tc=catTextColors[w.cat]||'#f5c842';
+    const isOpen=openId===w.id;
+    const isFaved=isFav(w.id);
+    const typeLabel=w.type==='imam'?'💎 الإمام علي':'🌟 مثل شعبي';
+    return `
+    <div class="wisdom-card ${isOpen?'open':''}" id="card-${w.id}" style="animation-delay:${i*.03}s">
+      <div class="wc-top" onclick="toggleCard(${w.id})">
+        <div class="wc-cat-badge" style="background:${bg};color:${tc}">${w.icon} ${w.cat}</div>
+        <div class="wc-text ${w.type==='proverb'?'proverb':''}">${w.text}</div>
+      </div>
+      <div class="wc-toggle">
+        <span class="wc-num">${typeLabel} · #${w.id}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="wc-fav" id="fav-${w.id}" onclick="toggleFav(${w.id},event)">${isFaved?'⭐':'☆'}</button>
+          <span class="wc-arr" onclick="toggleCard(${w.id})">▼</span>
+        </div>
+      </div>
+      <div class="wc-expand">
+        <div class="wc-explain">💡 ${w.explain}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(id){
+  openId=openId===id?null:id;
+  renderMain();
+  if(openId){
+    setTimeout(()=>{
+      const el=document.getElementById('card-'+id);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    },50);
+  }
+}
+
+// ══ FAVS ══
+function renderFavs(){
+  const items=WISDOM.filter(w=>isFav(w.id));
+  document.getElementById('favsCount').textContent=items.length?`${items.length} حكمة محفوظة`:' لا حكم محفوظة بعد — اضغط ☆ لحفظ';
+  document.getElementById('favsList').innerHTML=items.length
+    ?items.map((w,i)=>`
+      <div class="wisdom-card" style="animation-delay:${i*.04}s">
+        <div class="wc-top">
+          <div class="wc-cat-badge" style="background:rgba(245,200,66,.12);color:var(--gold)">${w.icon} ${w.cat}</div>
+          <div class="wc-text ${w.type==='proverb'?'proverb':''}">${w.text}</div>
+          <div style="margin-top:10px" class="wc-explain">${w.explain}</div>
+        </div>
+        <div class="wc-toggle">
+          <span class="wc-num">#${w.id}</span>
+          <button class="wc-fav" onclick="toggleFav(${w.id},event)">⭐ حذف</button>
+        </div>
+      </div>`).join('')
+    :`<div class="empty"><span class="big">⭐</span><p>اضغط ☆ على أي حكمة لحفظها هنا</p></div>`;
+}
+
+// ══ QUIZ ══
+const Q_CATS=['الكل','حكم الإمام','الأمثال الشعبية','الحكمة العامة'];
+function renderQCats(){
+  document.getElementById('qCatRow').innerHTML=Q_CATS.map(c=>`
+    <button class="q-cat-btn ${c===qCat?'active':''}" onclick="setQCat('${c}')">${c}</button>`).join('');
+}
+function setQCat(c){qCat=c;qIdx=0;qScore=0;qWrong=0;document.getElementById('qScore').textContent=0;document.getElementById('qWrong').textContent=0;renderQCats();showQ();}
+function getQs(){return qCat==='الكل'?QUESTIONS:QUESTIONS.filter(q=>q.cat===qCat);}
+
+function showQ(){
+  const qs=getQs();
+  if(!qs.length){document.getElementById('quizContent').innerHTML='<div class="empty"><span class="big">🤔</span><p>لا أسئلة في هذه الفئة</p></div>';return;}
+  const q=qs[qIdx%qs.length];
+  document.getElementById('qCurr').textContent=(qIdx%qs.length)+1;
+  document.getElementById('nextQBtn').style.display='none';
+  qAnswered=false;
+  document.getElementById('quizContent').innerHTML=`
+    <div class="q-card">
+      <span class="qc-cat" style="background:${q.cc};color:${q.tc}">${q.cat}</span>
+      <div class="qc-num">سؤال ${(qIdx%qs.length)+1} من ${qs.length}</div>
+      <div class="qc-q">${q.q}</div>
+      <div class="qc-opts">${q.opts.map((o,i)=>`<button class="qc-opt" onclick="ansQ(this,${i},${q.c},'${q.exp.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+      <div class="qc-result" id="qRes"></div>
+    </div>`;
+}
+function ansQ(btn,sel,c,exp){
+  if(qAnswered)return;qAnswered=true;
+  document.querySelectorAll('.qc-opt').forEach((b,i)=>{b.classList.add('dis');if(i===c)b.classList.add('correct');else if(b===btn&&sel!==c)b.classList.add('wrong');});
+  const ok=sel===c;if(ok)qScore++;else qWrong++;
+  document.getElementById('qScore').textContent=qScore;
+  document.getElementById('qWrong').textContent=qWrong;
+  const res=document.getElementById('qRes');
+  res.style.display='block';res.className='qc-result '+(ok?'ok':'no');
+  res.textContent=(ok?'🎉 إجابة صحيحة! ':'❌ الإجابة: ')+exp;
+  document.getElementById('nextQBtn').style.display='block';
+}
+function nextQ(){qIdx++;showQ();}
+
+function showToast(msg){const e=document.getElementById('toast');e.textContent=msg;e.className='toast';void e.offsetWidth;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2000);}
+
+loadData();
+</script>
+</body>
+</html>
